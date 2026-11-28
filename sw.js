@@ -4,6 +4,7 @@ const CACHE_PREFIX = `-28:${SCOPE}:`;
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
 const FILES = [
+  "./manifest.json",
   "./script.js",
   "./index.html",
   "./catalog.html",
