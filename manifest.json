@@ -1,28 +1,21 @@
 {
-  "name": "Моё приложение",
-  "short_name": "Приложение",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "GameVault — магазин игр",
+  "short_name": "GameVault",
+  "description": "Сотни хитов, скидки каждый день и мгновенная доставка ключей.",
+  "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#0e1117",
+  "theme_color": "#7c3aed",
   "icons": [
-    { "src": "image/6.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "image/6.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "image/6.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
     {
-      "name": "Страница 2",
-      "short_name": "S2",
-      "url": "./catalog.html",
-      "icons": [{ "src": "image/6.png", "sizes": "192x192" }]
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "name": "Страница 3",
-      "short_name": "S3",
-      "url": "./form.html",
-      "icons": [{ "src": "image/6.png", "sizes": "192x192" }]
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
