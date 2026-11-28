@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — GameVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ХЕДЕР -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">🎮 GameVault</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html" class="active">Каталог</a></li>
+        <li><a href="about.html">О нас</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- КАТАЛОГ -->
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Каталог игр</h1>
+      <p class="section-subtitle">Найди свою следующую любимую игру</p>
+
+      <!-- Поиск -->
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Поиск по названию или жанру..."
+          autocomplete="off"
+        >
+      </div>
+
+      <p class="results-count" id="resultsCount"></p>
+
+      <!-- Сетка игр -->
+      <div class="grid" id="gamesGrid">
+
+        <article class="card" data-title="Star Odyssey" data-genre="Космическая RPG">
+          <div class="card-cover">🚀</div>
+          <div class="card-body">
+            <h3 class="card-title">Star Odyssey</h3>
+            <span class="card-genre">Космическая RPG</span>
+            <div class="card-footer">
+              <span class="price">1 990 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Dark Realm" data-genre="Фэнтези-экшен">
+          <div class="card-cover">🗡️</div>
+          <div class="card-body">
+            <h3 class="card-title">Dark Realm</h3>
+            <span class="card-genre">Фэнтези-экшен</span>
+            <div class="card-footer">
+              <span class="price">2 490 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Turbo Rush" data-genre="Гонки">
+          <div class="card-cover">🏎️</div>
+          <div class="card-body">
+            <h3 class="card-title">Turbo Rush</h3>
+            <span class="card-genre">Гонки</span>
+            <div class="card-footer">
+              <span class="price">1 290 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Silent House" data-genre="Хоррор">
+          <div class="card-cover">👻</div>
+          <div class="card-body">
+            <h3 class="card-title">Silent House</h3>
+            <span class="card-genre">Хоррор</span>
+            <div class="card-footer">
+              <span class="price">890 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Pixel Farm" data-genre="Симулятор">
+          <div class="card-cover">🌾</div>
+          <div class="card-body">
+            <h3 class="card-title">Pixel Farm</h3>
+            <span class="card-genre">Симулятор</span>
+            <div class="card-footer">
+              <span class="price">590 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Cyber Duel" data-genre="Киберспорт">
+          <div class="card-cover">🤖</div>
+          <div class="card-body">
+            <h3 class="card-title">Cyber Duel</h3>
+            <span class="card-genre">Киберспорт</span>
+            <div class="card-footer">
+              <span class="price">1 490 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Sky Pirates" data-genre="Приключения">
+          <div class="card-cover">🏴‍☠️</div>
+          <div class="card-body">
+            <h3 class="card-title">Sky Pirates</h3>
+            <span class="card-genre">Приключения</span>
+            <div class="card-footer">
+              <span class="price">1 790 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Mystic Cards" data-genre="Карточная стратегия">
+          <div class="card-cover">🃏</div>
+          <div class="card-body">
+            <h3 class="card-title">Mystic Cards</h3>
+            <span class="card-genre">Карточная стратегия</span>
+            <div class="card-footer">
+              <span class="price">690 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Neon Runner" data-genre="Платформер">
+          <div class="card-cover">🏃</div>
+          <div class="card-body">
+            <h3 class="card-title">Neon Runner</h3>
+            <span class="card-genre">Платформер</span>
+            <div class="card-footer">
+              <span class="price">990 ₽</span>
+              <button class="btn btn-primary">Купить</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Пусто -->
+      <div class="empty-state" id="emptyState">
+        <span class="emoji">🎮</span>
+        <p>Ничего не нашлось. Попробуй другое название или жанр.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 GameVault. Все права защищены.
+    </div>
+  </footer>
+
+  <!-- Подключаем внешний JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
