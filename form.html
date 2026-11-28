@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Покупка — GameVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ХЕДЕР -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">🎮 GameVault</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="form.html" class="active">Покупка</a></li>
+        <li><a href="about.html">О нас</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ФОРМА ПОКУПКИ -->
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Оформление покупки</h1>
+      <p class="section-subtitle">Выберите игру и количество копий — сумма посчитается автоматически</p>
+
+      <form class="buy-form" id="buyForm">
+        <h2>🛒 Быстрая покупка</h2>
+
+        <div class="form-row">
+          <label for="gameSelect">Выберите игру</label>
+          <select id="gameSelect" required>
+            <option value="" disabled selected>— Выберите игру —</option>
+            <option value="1990">Star Odyssey — 1 990 ₽</option>
+            <option value="2490">Dark Realm — 2 490 ₽</option>
+            <option value="1290">Turbo Rush — 1 290 ₽</option>
+            <option value="890">Silent House — 890 ₽</option>
+            <option value="590">Pixel Farm — 590 ₽</option>
+            <option value="1490">Cyber Duel — 1 490 ₽</option>
+            <option value="1790">Sky Pirates — 1 790 ₽</option>
+            <option value="690">Mystic Cards — 690 ₽</option>
+            <option value="990">Neon Runner — 990 ₽</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="qtyInput">Количество копий</label>
+          <input type="number" id="qtyInput" value="1" min="1" max="99" required>
+        </div>
+
+        <div class="form-total">
+          <span class="label">Сумма покупки:</span>
+          <span class="value" id="totalPrice">0 ₽</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Купить</button>
+
+        <div class="form-message" id="formMessage"></div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 GameVault. Все права защищены.
+    </div>
+  </footer>
+
+  <!-- Подключаем внешний JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
