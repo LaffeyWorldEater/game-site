@@ -61,27 +61,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalEl   = document.getElementById('totalPrice');
   const messageEl = document.getElementById('formMessage');
 
-  // Если на странице нет формы — выходим
   if (!form || !select || !qty) return;
 
+  const MIN = 1;
+  const MAX = 99;
   const formatPrice = n => n.toLocaleString('ru-RU') + ' ₽';
+
+  // Оставляем только цифры и убираем ведущие нули
+  function sanitize(value) {
+    let digits = value.replace(/\D/g, '');     // "1a.5" -> "15", "0.5" -> "05"
+    digits = digits.replace(/^0+/, '');        // "05" -> "5", "000" -> ""
+    return digits;
+  }
+
+  // Приводим к допустимому диапазону (для blur/submit)
+  function clamp(value) {
+    const n = parseInt(value, 10);
+    if (isNaN(n)) return MIN;
+    return Math.min(MAX, Math.max(MIN, n));
+  }
 
   function recalc() {
     const price = Number(select.value) || 0;
-    const cnt   = Math.max(1, Number(qty.value) || 1);
+    const cnt   = clamp(qty.value);
     totalEl.textContent = formatPrice(price * cnt);
     messageEl.classList.remove('success');
     messageEl.textContent = '';
   }
 
+  // Фильтр на каждый ввод — десятичные и 0 не пройдут
+  qty.addEventListener('input', () => {
+    const clean = sanitize(qty.value);
+    if (qty.value !== clean) qty.value = clean;
+    recalc();
+  });
+
+  // Если поле осталось пустым/нулевым — восстанавливаем 1
+  qty.addEventListener('blur', () => {
+    qty.value = clamp(qty.value);
+    recalc();
+  });
+
   select.addEventListener('change', recalc);
-  qty.addEventListener('input', recalc);
 
   form.addEventListener('submit', e => {
     e.preventDefault();
+
+    qty.value = clamp(qty.value);           // окончательная валидация
     const price = Number(select.value);
     const cnt   = Number(qty.value);
-    if (!price || !cnt) return;
+    if (!price) return;
 
     const gameTxt = select.options[select.selectedIndex].text.split(' — ')[0];
     messageEl.textContent =
