@@ -1,28 +1,57 @@
-// ========== ПОИСК ПО КАТАЛОГУ ==========
-document.addEventListener('DOMContentLoaded', () => {
-  const input  = document.getElementById('searchInput');
-  const grid   = document.getElementById('gamesGrid');
-  const empty  = document.getElementById('emptyState');
-  const count  = document.getElementById('resultsCount');
+// ==========================================
+// ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ
+// Меняешь здесь — каталог и форма синхронизируются сами
+// ==========================================
+const GAMES = [
+  { id: 'star-odyssey', title: 'Star Odyssey', genre: 'Космическая RPG', price: 1990, cover: '🚀' },
+  { id: 'dark-realm',   title: 'Dark Realm',   genre: 'Фэнтези-экшен',   price: 2490, cover: '🗡️' },
+  { id: 'turbo-rush',   title: 'Turbo Rush',   genre: 'Гонки',           price: 1290, cover: '🏎️' },
+];
 
-  // Если на странице нет поиска — выходим (чтобы файл можно было подключать на любых страницах)
+const fmt = n => Number(n).toLocaleString('ru-RU') + ' ₽';
+
+// ==========================================
+// КАТАЛОГ — рендер карточек из GAMES
+// ==========================================
+function renderCatalog() {
+  const grid = document.getElementById('gamesGrid');
+  if (!grid) return;
+
+  grid.innerHTML = GAMES.map(g => `
+    <article class="card" data-title="${g.title}" data-genre="${g.genre}" data-id="${g.id}">
+      <div class="card-cover">${g.cover}</div>
+      <div class="card-body">
+        <h3 class="card-title">${g.title}</h3>
+        <span class="card-genre">${g.genre}</span>
+        <div class="card-footer">
+          <span class="price">${fmt(g.price)}</span>
+          <button class="btn btn-primary" data-buy="${g.id}">Купить</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ==========================================
+// ПОИСК ПО КАТАЛОГУ
+// ==========================================
+function initSearch() {
+  const input = document.getElementById('searchInput');
+  const grid  = document.getElementById('gamesGrid');
+  const empty = document.getElementById('emptyState');
+  const count = document.getElementById('resultsCount');
   if (!input || !grid) return;
 
   const cards = Array.from(grid.querySelectorAll('.card'));
+  const originals = cards.map(c => c.querySelector('.card-title').textContent);
 
-  // Запоминаем оригинальные заголовки, чтобы корректно сбрасывать подсветку
-  const originalTitles = cards.map(c => c.querySelector('.card-title').textContent);
-
-  // Подсветка совпадения в заголовке
-  function highlight(text, query) {
-    if (!query) return text;
-    const idx = text.toLowerCase().indexOf(query.toLowerCase());
-    if (idx === -1) return text;
-    return (
-      text.slice(0, idx) +
-      '<mark>' + text.slice(idx, idx + query.length) + '</mark>' +
-      text.slice(idx + query.length)
-    );
+  function highlight(text, q) {
+    if (!q) return text;
+    const i = text.toLowerCase().indexOf(q.toLowerCase());
+    if (i === -1) return text;
+    return text.slice(0, i) +
+           '<mark>' + text.slice(i, i + q.length) + '</mark>' +
+           text.slice(i + q.length);
   }
 
   function update() {
@@ -30,73 +59,89 @@ document.addEventListener('DOMContentLoaded', () => {
     let visible = 0;
 
     cards.forEach((card, i) => {
-      const title = card.dataset.title.toLowerCase();
-      const genre = card.dataset.genre.toLowerCase();
-      const match = title.includes(q) || genre.includes(q);
+      const title = (card.dataset.title || '').toLowerCase();
+      const genre = (card.dataset.genre || '').toLowerCase();
+      const match = !q || title.includes(q) || genre.includes(q);
 
       card.style.display = match ? '' : 'none';
       if (match) visible++;
-
-      // Подсветка заголовка
-      card.querySelector('.card-title').innerHTML = highlight(originalTitles[i], q);
+      card.querySelector('.card-title').innerHTML = highlight(originals[i], q);
     });
 
-    // Пустое состояние и счётчик
     empty.classList.toggle('visible', visible === 0);
     count.textContent = visible === 0
       ? ''
       : `Найдено игр: ${visible} из ${cards.length}`;
   }
 
-  // Мгновенная реакция на каждый ввод
   input.addEventListener('input', update);
   update();
-});
+}
 
-// ========== ФОРМА ПОКУПКИ ==========
-document.addEventListener('DOMContentLoaded', () => {
+// ==========================================
+// КНОПКА «КУПИТЬ» В КАТАЛОГЕ → В ФОРМУ С ПРЕДВЫБОРОМ
+// ==========================================
+function initBuyButtons() {
+  const grid = document.getElementById('gamesGrid');
+  if (!grid) return;
+
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-buy]');
+    if (btn) {
+      location.href = `form.html?game=${encodeURIComponent(btn.dataset.buy)}`;
+    }
+  });
+}
+
+// ==========================================
+// ФОРМА ПОКУПКИ — select заполняется из того же GAMES
+// ==========================================
+function initForm() {
   const form      = document.getElementById('buyForm');
   const select    = document.getElementById('gameSelect');
   const qty       = document.getElementById('qtyInput');
   const totalEl   = document.getElementById('totalPrice');
   const messageEl = document.getElementById('formMessage');
-
   if (!form || !select || !qty) return;
 
-  const MIN = 1;
-  const MAX = 99;
-  const formatPrice = n => n.toLocaleString('ru-RU') + ' ₽';
+  // Заполняем <select> из GAMES (а не из HTML!)
+  select.innerHTML =
+    '<option value="" disabled selected>— Выберите игру —</option>' +
+    GAMES.map(g =>
+      `<option value="${g.price}" data-id="${g.id}">${g.title} — ${fmt(g.price)}</option>`
+    ).join('');
 
-  // Оставляем только цифры и убираем ведущие нули
-  function sanitize(value) {
-    let digits = value.replace(/\D/g, '');     // "1a.5" -> "15", "0.5" -> "05"
-    digits = digits.replace(/^0+/, '');        // "05" -> "5", "000" -> ""
-    return digits;
+  // Предвыбор, если пришли с каталога (?game=id)
+  const params = new URLSearchParams(location.search);
+  const gameId = params.get('game');
+  if (gameId) {
+    const game = GAMES.find(g => g.id === gameId);
+    if (game) select.value = game.price;
   }
 
-  // Приводим к допустимому диапазону (для blur/submit)
-  function clamp(value) {
-    const n = parseInt(value, 10);
-    if (isNaN(n)) return MIN;
-    return Math.min(MAX, Math.max(MIN, n));
-  }
+  const MIN = 1, MAX = 99;
 
+  function sanitize(v) {
+    return v.replace(/\D/g, '').replace(/^0+/, '');
+  }
+  function clamp(v) {
+    const n = parseInt(v, 10);
+    return isNaN(n) ? MIN : Math.min(MAX, Math.max(MIN, n));
+  }
   function recalc() {
     const price = Number(select.value) || 0;
     const cnt   = clamp(qty.value);
-    totalEl.textContent = formatPrice(price * cnt);
-    messageEl.classList.remove('success');
+    totalEl.textContent = fmt(price * cnt);
     messageEl.textContent = '';
+    messageEl.classList.remove('success');
   }
 
-  // Фильтр на каждый ввод — десятичные и 0 не пройдут
   qty.addEventListener('input', () => {
     const clean = sanitize(qty.value);
     if (qty.value !== clean) qty.value = clean;
     recalc();
   });
 
-  // Если поле осталось пустым/нулевым — восстанавливаем 1
   qty.addEventListener('blur', () => {
     qty.value = clamp(qty.value);
     recalc();
@@ -106,17 +151,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
+    qty.value = clamp(qty.value);
 
-    qty.value = clamp(qty.value);           // окончательная валидация
     const price = Number(select.value);
     const cnt   = Number(qty.value);
-    if (!price) return;
+    if (!price) return; // placeholder
 
     const gameTxt = select.options[select.selectedIndex].text.split(' — ')[0];
     messageEl.textContent =
-      `✅ Куплено: ${gameTxt} × ${cnt}. Итого ${formatPrice(price * cnt)}.`;
+      `✅ Куплено: ${gameTxt} × ${cnt}. Итого ${fmt(price * cnt)}.`;
     messageEl.classList.add('success');
   });
 
   recalc();
+}
+
+// ==========================================
+// СТАРТ — порядок важен: сначала рендер, потом поиск
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderCatalog();
+  initSearch();
+  initBuyButtons();
+  initForm();
 });
