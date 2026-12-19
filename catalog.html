@@ -16,7 +16,7 @@
       <ul class="nav-links">
         <li><a href="index.html">Главная</a></li>
         <li><a href="catalog.html" class="active">Каталог</a></li>
-        <li><a href="form.html">Форма</a></li>
+        <li><a href="form.html">Покупка</a></li>
         <li><a href="about.html">О нас</a></li>
       </ul>
     </div>
@@ -40,48 +40,10 @@
 
       <p class="results-count" id="resultsCount"></p>
 
-      <!-- Сетка игр -->
-      <div class="grid" id="gamesGrid">
+      <!-- Сетка игр — рендерится из GAMES в script.js -->
+      <div class="grid" id="gamesGrid"></div>
 
-        <article class="card" data-title="Star Odyssey" data-genre="Космическая RPG">
-          <div class="card-cover">🚀</div>
-          <div class="card-body">
-            <h3 class="card-title">Star Odyssey</h3>
-            <span class="card-genre">Космическая RPG</span>
-            <div class="card-footer">
-              <span class="price">1 990 ₽</span>
-              <button class="btn btn-primary">Купить</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-title="Dark Realm" data-genre="Фэнтези-экшен">
-          <div class="card-cover">🗡️</div>
-          <div class="card-body">
-            <h3 class="card-title">Dark Realm</h3>
-            <span class="card-genre">Фэнтези-экшен</span>
-            <div class="card-footer">
-              <span class="price">2 490 ₽</span>
-              <button class="btn btn-primary">Купить</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-title="Turbo Rush" data-genre="Гонки">
-          <div class="card-cover">🏎️</div>
-          <div class="card-body">
-            <h3 class="card-title">Turbo Rush</h3>
-            <span class="card-genre">Гонки</span>
-            <div class="card-footer">
-              <span class="price">1 290 ₽</span>
-              <button class="btn btn-primary">Купить</button>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Пусто -->
+      <!-- Пусто (по умолчанию скрыто, класс .visible включает) -->
       <div class="empty-state" id="emptyState">
         <span class="emoji">🎮</span>
         <p>Ничего не нашлось. Попробуй другое название или жанр.</p>
